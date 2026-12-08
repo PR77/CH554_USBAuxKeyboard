@@ -101,7 +101,7 @@
 
 SBIT(WS2812_LED, WS2812_PORT, WS2812_PIN);
 
-static __xdata uint8_t ws2812_pixelBuffer[WS2812_PIXEL_COUNT * WS2812_BYTES_PER_PIXEL];
+static __xdata ws2812RGB_s ws2812_pixelBuffer[WS2812_PIXEL_COUNT];
 
 void ws2812_initialise(void) {
 
@@ -139,9 +139,20 @@ void ws2812_setPixelWheelColour(uint8_t pixel, uint8_t wheelPosition) {
         targetColour.green = 255 - (wheelPosition * 3);
     }
 
-    ws2812_pixelBuffer[(pixel * WS2812_BYTES_PER_PIXEL) + 0] = gamma_lut[targetColour.red];
-    ws2812_pixelBuffer[(pixel * WS2812_BYTES_PER_PIXEL) + 1] = gamma_lut[targetColour.green];
-    ws2812_pixelBuffer[(pixel * WS2812_BYTES_PER_PIXEL) + 2] = gamma_lut[targetColour.blue];
+    ws2812_pixelBuffer[pixel].red = gamma_lut[targetColour.red];
+    ws2812_pixelBuffer[pixel].green = gamma_lut[targetColour.green];
+    ws2812_pixelBuffer[pixel].blue = gamma_lut[targetColour.blue];
+}
+
+void ws2812_setPixelRGBColour(uint8_t pixel, uint8_t red, uint8_t green, uint8_t blue) {
+
+    if (pixel > (WS2812_PIXEL_COUNT - 1)) {
+        return;
+    }
+
+    ws2812_pixelBuffer[pixel].red = gamma_lut[red];
+    ws2812_pixelBuffer[pixel].green = gamma_lut[green];
+    ws2812_pixelBuffer[pixel].blue = gamma_lut[blue];
 }
 
 void ws2812_setPixelBrightness(uint8_t pixel, ws2812Brightness_e brightness) {
@@ -151,9 +162,9 @@ void ws2812_setPixelBrightness(uint8_t pixel, ws2812Brightness_e brightness) {
     }
 
     // Simple but effective...
-    ws2812_pixelBuffer[(pixel * WS2812_BYTES_PER_PIXEL) + 0] >>= (uint8_t)brightness;
-    ws2812_pixelBuffer[(pixel * WS2812_BYTES_PER_PIXEL) + 1] >>= (uint8_t)brightness;
-    ws2812_pixelBuffer[(pixel * WS2812_BYTES_PER_PIXEL) + 2] >>= (uint8_t)brightness;
+    ws2812_pixelBuffer[pixel].red >>= (uint8_t)brightness;
+    ws2812_pixelBuffer[pixel].green >>= (uint8_t)brightness;
+    ws2812_pixelBuffer[pixel].blue >>= (uint8_t)brightness;
 }
 
 void ws2812_displayFullWheelColour(ws2812Brightness_e brightness) {
@@ -172,9 +183,11 @@ void ws2812_displayFullWheelColour(ws2812Brightness_e brightness) {
 
 void ws2812_updatePixels(void) {
 
-    for (uint16_t i = 0; i < WS2812_PIXEL_COUNT * WS2812_BYTES_PER_PIXEL; i++) {
+    for (uint16_t i = 0; i < WS2812_PIXEL_COUNT; i++) {
         system_disableGlobalInterupts();
-        ws2812_sendByte(ws2812_pixelBuffer[i]);    
+        ws2812_sendByte(ws2812_pixelBuffer[i].green);
+        ws2812_sendByte(ws2812_pixelBuffer[i].red);
+        ws2812_sendByte(ws2812_pixelBuffer[i].blue);
         system_restoreGlobalInterupts();
 
         // Updated to only disable and restore global interruupts when updating LED

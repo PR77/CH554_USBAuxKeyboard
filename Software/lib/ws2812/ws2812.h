@@ -14,11 +14,9 @@
 #include "ch554.h"
 #include "ws2812_cfg.h"
 
-#define WS2812_BYTES_PER_PIXEL  3
-
 typedef struct {
-    uint8_t red;
     uint8_t green;
+    uint8_t red;
     uint8_t blue;
 } ws2812RGB_s;
 
@@ -32,6 +30,7 @@ typedef enum {
 
 void ws2812_initialise(void);
 void ws2812_setPixelWheelColour(uint8_t pixel, uint8_t wheelPosition);
+void ws2812_setPixelRGBColour(uint8_t pixel, uint8_t red, uint8_t green, uint8_t blue);
 void ws2812_setPixelBrightness(uint8_t pixel, ws2812Brightness_e brightness);
 void ws2812_displayFullWheelColour(ws2812Brightness_e brightness);
 void ws2812_updatePixels(void);
