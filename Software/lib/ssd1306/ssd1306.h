@@ -53,6 +53,7 @@ void ssd1306_drawBmp(uint8_t xPosition, uint8_t yPosition, uint8_t xSize, uint8_
 void ssd1306_setClearInvert(bool invert);
 void ssd1306_printCharacter(char character);
 void ssd1306_printString(char* string);
+void ssd1306_printStringCentered(char* string, uint8_t yPosition);
 void ssd1306_printHexByte(uint8_t value);
 void ssd1306_printHexWord(uint16_t value);
 void ssd1306_setCursor(uint8_t xPosition, uint8_t yPosition);

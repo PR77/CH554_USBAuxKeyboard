@@ -36,9 +36,13 @@
 #if defined(SCREEN_128x32)
 #define PAGES               4
 #define MULTIPLE            1
+#define X_PIXELS            128
+#define Y_PIXELS            32
 #else
 #define PAGES               8
 #define MULTIPLE            2
+#define X_PIXELS            128
+#define Y_PIXELS            64
 #endif
 
 // -----------------------------------------------------------------------------
@@ -158,6 +162,15 @@ void ssd1306_printString(char* string) {
     while (*string) {                       // repeat until string terminator
         ssd1306_printCharacter(*string++);  // print character on OLED
     }
+}
+
+void ssd1306_printStringCentered(char* string, uint8_t yPosition) {
+    uint8_t stringLength = strlen(string);
+    uint8_t xPosition = (X_PIXELS / (OLED_FONT_WIDTH + 1) - stringLength) >> 1;
+    // Calculate centered x position based on character width and string length
+
+    ssd1306_setCursor(xPosition, yPosition);
+    ssd1306_printString(string);
 }
 
 void ssd1306_printHexByte(uint8_t value) {
