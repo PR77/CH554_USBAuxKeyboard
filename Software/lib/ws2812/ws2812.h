@@ -14,6 +14,8 @@
 #include "ch554.h"
 #include "ws2812_cfg.h"
 
+#define WS2812_NUMBER_OF_PRIMARY_COLOURS    3
+
 typedef struct {
     uint8_t green;
     uint8_t red;
